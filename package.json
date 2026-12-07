@@ -1,0 +1,24 @@
+{
+  "name": "orbfall",
+  "version": "1.0.0",
+  "description": "ORBFALL - an endless neon downhill ball runner with zones, weather, procedural music, AI rivals and online/local multiplayer.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --watch",
+    "test": "node tests/gen.mjs && node tests/sim.mjs && node tests/session.mjs",
+    "test:browser": "node tools/build.mjs && node tests/e2e.mjs /tmp/orbfall-e2e all",
+    "test:net": "node tools/build.mjs && node tests/netlocal.mjs /tmp/orbfall-net"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/orbitron": "^5.3.1",
+    "@fontsource/rajdhani": "^5.3.1",
+    "peerjs": "^1.5.5",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

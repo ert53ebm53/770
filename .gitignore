@@ -1,0 +1,4 @@
+node_modules/
+# dev harness outputs
+dist/viewtest.*
+dist/audiotest.*

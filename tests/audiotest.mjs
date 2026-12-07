@@ -1,0 +1,17 @@
+import * as esbuild from 'esbuild';
+import { createRequire } from 'module';
+import fs from 'fs';
+import path from 'path';
+const { chromium } = createRequire(import.meta.url)('playwright');
+await esbuild.build({ entryPoints: ['src/dev/audiotest.js'], bundle: true, format: 'iife', outfile: 'dist/audiotest.js', target: 'es2020', logLevel: 'error' });
+fs.writeFileSync('dist/audiotest.html', '<!doctype html><html><body><script src="audiotest.js"></script></body></html>');
+const browser = await chromium.launch();
+const page = await browser.newPage();
+const errors = [];
+page.on('pageerror', e => errors.push('PAGEERROR ' + e.message));
+page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+await page.goto('file://' + path.resolve('dist/audiotest.html'));
+const res = await page.evaluate(() => window.__run());
+for (const r of res) console.log(JSON.stringify(r));
+console.log(errors.join('\n'));
+await browser.close();
